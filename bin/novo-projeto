@@ -1,0 +1,125 @@
+#!/bin/bash
+# ------------------------------------------------------------------
+#  Assistente de Criação de Projetos - Jean Ricardo
+#  Versão: 1.0
+# ------------------------------------------------------------------
+
+# --- 1. DEFINIÇÃO DE CORES (Para ficar bonito no terminal) ---
+VERDE="\033[0;32m"
+AZUL="\033[0;34m"
+VERMELHO="\033[0;31m"
+AMARELO="\033[1;33m"
+RESET="\033[0m" # Reseta a cor para o padrão
+
+# Limpa a tela para começar focado
+clear
+
+echo -e "${AZUL}=========================================${RESET}"
+echo -e "${AZUL}   🤖 Assistente de Projetos Jean Ricardo  ${RESET}"
+echo -e "${AZUL}=========================================${RESET}"
+echo ""
+
+# --- 2. PERGUNTA: NOME DO PROJETO ---
+# A opção -p exibe a mensagem na mesma linha, esperando você digitar
+read -p "📂 Qual o nome do projeto (sem espaços)? " NOME_PROJETO
+
+# Verifica se você digitou algo. Se estiver vazio (-z), para tudo.
+if [ -z "$NOME_PROJETO" ]; then
+    echo -e "${VERMELHO}Erro: O nome não pode estar vazio!${RESET}"
+    exit 1
+fi
+
+# Define onde o projeto vai morar (Pasta Documentos)
+CAMINHO="$HOME/Documentos/$NOME_PROJETO"
+
+# Cria a pasta (-p não reclama se já existir)
+mkdir -p "$CAMINHO"
+
+echo ""
+echo -e "${AMARELO}Escolha a tecnologia:${RESET}"
+echo "  1) ⚛️  React (Vite)"
+echo "  2) 🐍 Python (Venv)"
+echo "  3) 🌐 HTML/JS Simples"
+echo "  4) 📝 Apenas Anotações (Markdown)"
+echo ""
+
+# --- 3. PERGUNTA: TIPO DE TECNOLOGIA ---
+read -p "Opção [1-4]: " OPCAO
+
+echo ""
+echo -e "${VERDE}🔨 Construindo estrutura em: $CAMINHO...${RESET}"
+
+# Entra na pasta criada para trabalhar lá dentro
+cd "$CAMINHO"
+
+# --- 4. A MÁGICA DA DECISÃO (CASE) ---
+case $OPCAO in
+    1)
+        # REACT
+        echo "Iniciando projeto React com Vite..."
+        # Verifica se tem Node.js instalado
+        if command -v npm >/dev/null; then
+            # Cria o projeto (pode pedir confirmação do usuário)
+            npm create vite@latest . -- --template react
+            echo -e "${VERDE}Dependências prontas para instalar.${RESET}"
+        else
+            echo -e "${VERMELHO}ERRO: Node.js/NPM não encontrado.${RESET}"
+        fi
+        ;;
+    2)
+        # PYTHON
+        echo "Criando ambiente virtual Python..."
+        python3 -m venv venv
+        # Cria um arquivo main.py de teste
+        echo "print('Olá, Jean! O ambiente está pronto.')" > main.py
+        # Cria um .gitignore padrão para python (ignora a pasta venv)
+        echo "venv/" > .gitignore
+        ;;
+    3)
+        # WEB STANDARD (HTML5 Boilerplate)
+        echo "Criando index.html, style.css e script.js..."
+        
+        # Cria o HTML já preenchido (Isso se chama Heredoc)
+        cat <<EOF > index.html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$NOME_PROJETO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Projeto: $NOME_PROJETO</h1>
+    <p>Criado automaticamente pelo Assistente Jean.</p>
+    <script src="script.js"></script>
+</body>
+</html>
+EOF
+        # Cria os arquivos vazios
+        touch style.css script.js
+        ;;
+    4)
+        # MARKDOWN
+        echo "# $NOME_PROJETO" > README.md
+        echo "Criado em: $(date)" >> README.md
+        ;;
+    *)
+        echo -e "${VERMELHO}Opção inválida! Criando apenas a pasta vazia.${RESET}"
+        ;;
+esac
+
+# --- 5. FINALIZAÇÃO ---
+echo ""
+echo -e "${AZUL}✅ Tudo pronto! Abrindo o editor...${RESET}"
+sleep 1
+
+# Tenta abrir o VS Code. Se não tiver, abre o Thunar.
+if command -v code >/dev/null; then
+    code .
+elif flatpak list | grep -q com.visualstudio.code; then
+    flatpak run com.visualstudio.code .
+else
+    # Se não tiver VS Code, abre a pasta
+    thunar .
+fi
