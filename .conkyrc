@@ -1,0 +1,96 @@
+--[[
+  Conky Config - Adaptado para Jean Ricardo (Debian 13 + Fluxbox)
+  Baseado no nakeDeb Style
+]]
+
+conky.config = {
+  -- Configurações de Janela e Performance
+  background = true,
+  update_interval = 1.0,
+  double_buffer = true,
+  no_buffers = true,
+  imlib_cache_size = 0,
+
+  -- Posicionamento
+  alignment = 'top_right',
+  gap_x = 30,
+  gap_y = 120,
+  minimum_width = 220,
+  maximum_width = 220,
+
+  -- Aparência da Janela (Transparência para Blur)
+  own_window = true,
+  own_window_type = 'desktop', -- Se sumir, tente 'override' ou 'dock'
+  own_window_transparent = false,
+  own_window_argb_visual = true,
+  own_window_argb_value = 180, -- 0=Invisivel, 255=Solido. 180 é bom pro Blur.
+  own_window_colour = '2e3440',
+  own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+  
+  -- Bordas e Sombras
+  draw_shades = false,
+  draw_outline = false,
+  draw_borders = false,
+  border_inner_margin = 20,
+  border_width = 0,
+
+  -- Fontes e Cores (Nord Theme)
+  use_xft = true,
+  font = 'Hack:pixelsize=10',
+  override_utf8_locale = true,
+  default_color = 'd8dee9',
+  color1 = 'eceff4', -- Branco Gelo
+  color2 = '81a1c1', -- Azul Nord Claro
+  color3 = '88c0d0', -- Ciano Nord
+  color4 = '5e81ac', -- Azul Nord Escuro (Títulos)
+  
+  -- Gráficos
+  default_shade_color = 'black',
+  default_outline_color = 'white',
+  draw_graph_borders = true,
+  show_graph_scale = false,
+  show_graph_range = false,
+  
+  -- Sistema
+  cpu_avg_samples = 2,
+  short_units = true,
+}
+
+conky.text = [[
+${alignc}${font Hack:pixelsize=14}Debian 13${font}
+${alignc}${font Hack:pixelsize=10}Fluxbox Edition${font}
+${voffset 5}${color4}${hr 2}${color}
+${alignc}${color1}${time %H:%M}${font}
+${alignc}${time %d de %B, %Y}
+
+${voffset 5}${color4}${font ForkAwesome:pixelsize=14}${font}  SISTEMA${hr 1}${color}
+CPU: ${cpu}% ${alignr}${cpubar 8,60}
+RAM: ${memperc}% ${alignr}${membar 8,60}
+Swap: ${swapperc}% ${alignr}${swapbar 8,60}
+Uptime: ${alignr}${uptime}
+
+${color2}Processo${alignr}CPU%${color}
+${top name 1}${alignr}${top cpu 1}%
+${top name 2}${alignr}${top cpu 2}%
+${top name 3}${alignr}${top cpu 3}%
+
+${voffset 5}${color4}${font ForkAwesome:pixelsize=14}${font}  DISCO${hr 1}${color}
+Root: ${fs_used_perc /}% ${alignr}${fs_bar 8,60 /}
+I/O Leitura: ${diskio_read} ${alignr}Escrita: ${diskio_write}
+
+${voffset 5}${color4}${font ForkAwesome:pixelsize=14}${font}  ATALHOS${hr 1}${color}
+${color3}Super + Enter${alignr}${color1}Terminal
+${color3}Super + w${alignr}${color1}Chromium
+${color3}Super + f${alignr}${color1}Thunar
+${color3}Super + Espaço${alignr}${color1}Rofi/Apps
+${color3}Super + m${alignr}${color1}Menu Root
+${color3}Super + Shift + m${alignr}${color1}Maximizar
+${color3}PrintScreen${alignr}${color1}Screenshot
+${color3}Clique Fundo${alignr}${color1}Menu
+${color3}Clique Título (Dir)${alignr}${color1}Fechar
+
+${voffset 5}${color4}${font ForkAwesome:pixelsize=14}${font}  INFO${hr 1}${color}
+Kernel: ${alignr}${kernel}
+Updates: ${alignr}${execi 3600 apt list --upgradable 2>/dev/null | wc -l} pkgs
+${alignc}${voffset 10}${font ForkAwesome:pixelsize=30}${font}
+]]

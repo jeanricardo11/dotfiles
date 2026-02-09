@@ -1,0 +1,194 @@
+#----------------------------------------------------------------- start
+[begin] (DEBIAN FLUXBOX)
+[separator]
+[nop](   *****Orion***** )
+[separator]
+#------------------------------------------------------------ Acesso Rápido
+[nop](   |Acesso Rápido|)
+[exec] (Terminal) {xfce4-terminal}
+[exec] (Internet) {chromium}
+[exec] (Gestor de Arquivos) {thunar}
+[exec] (Buscar Apps) {xfce4-appfinder}
+[exec] (Lançador Rofi) {rofi -modi 'run,drun,window,ssh' -show run -sidebar-mode}
+[exec] (Music player) {xfce4-terminal -e mocp}
+[exec] (Firefox) {firefox}
+[exec] (Youtube Downloader) {/usr/bin/flatpak run org.nickvision.tubeconverter}
+[exec] (Run) {fbrun }
+#Separador visual
+[separator]
+[exec] (Rede/Wi-Fi) {xfce4-settings-manager network-settings}
+#Separador visual
+[separator]
+[exec] (Editor Codigo) {Bluefish}
+[exec] (Mousepad) {mousepad}
+[exec] (Notas) {xfce4-notes}
+[exec] (Clipman){xfce4-clipman}
+[exec] (Capturar Área) {scrot -s}
+
+#Separador visual
+[separator]
+#----------------------------------------------------------------- Fav Pages 
+
+[nop](   |Sites e WebApps| )
+[exec] (Duckduckgo AI) {xdg-open https://duck.ai/}
+[exec] (Hidroview) {xdg-open https://cloud.hidroview.com.br/supervisorio}
+
+#Separador visual
+[separator]
+#------------------------------------------------------------------ Dev & Apps
+
+[submenu] (     |Dev & Apps|)
+    [exec] (Terminal) {xfce4-terminal}
+    [exec] (Thunar) {thunar}    
+    [exec] (Editor Código - Bluefish) {bluefish}
+    [exec] (VS Code) {code} 
+    [exec] (Monitor de Processos) {xfce4-taskmanager}
+    
+[end]
+
+separator] 
+
+#----------------------------------------------------------------- Menus Auto
+
+[submenu] ( |Todas as Aplicações|)
+    [include] (~/.fluxbox/menu-apps)
+[end]
+[exec] (Atualizar Lista de Apps) {~/.fluxbox/update-apps.sh}
+
+# Separador visual
+[separator]
+[nop](   |Meu Computador|)
+[submenu] ( Locais)
+    [exec] ( Pasta Pessoal) {thunar ~}
+    [separator]
+    [exec] (Downloads) {thunar ~/Downloads}
+    [exec] (Documentos) {thunar ~/Documentos}
+    [exec] (Imagens) {thunar ~/Imagens}
+    [exec] (Música) {thunar ~/Música}
+    [exec] (Vídeos) {thunar ~/Vídeos}
+    [separator]
+    [exec] (Projetos Dev) {thunar ~/Projetos}
+    [exec] (Public HTML) {thunar /var/www/html}
+    [separator]
+    [exec] (Raiz do Sistema) {thunar /}
+    [exec] (Lixeira) {thunar trash:///}
+    [exec] (Rede) {thunar network:///}
+[end]
+
+[separator]
+  [submenu] (Configurações)
+    [exec] (Configurações do Xfce) {xfce4-settings-manager}
+    [exec] (Painel XFCE) {xfce4-panel}
+    [exec] (Gerenciador de Energia) {xfce4-power-manager-settings}
+    [exec] (Gerenciador de Sessão) {xfce4-session-settings}
+    [exec] (Aparência) {lxappearance}
+    [exec] (Configurar Teclado) {xfce4-keyboard-settings}
+  [end]
+  [submenu] (Rede e Internet)
+    [exec] (Network Manager Applet) {nm-connection-editor}
+    [exec] (Conectar a uma rede - appfinder) {nm-connection-editor}
+    [exec] (Browser padrão) {xdg-open http://}
+  [end]
+  [submenu] (Som e Multimédia)
+    [exec] (Volume) {pavucontrol}
+    [exec] (Reprodutor de música) {vlc}
+    [exec] (Gravador de som) {audacity}
+  [end]
+  [submenu] (Utilitários)
+    [exec] (Gerenciador de Arquivos - Thunar) {thunar}
+    [exec] (Procurar aplicativos) {xfce4-appfinder}
+    [exec] (Terminal alternativo - xterm) {xterm}
+    [exec] (Buscar arquivos) {catfish}
+  [end]
+  [submenu] (Sistema)
+    [exec] (Monitor do sistema) {xfce4-taskmanager}
+    [exec] (Atualizar pacotes - apt) {x-terminal-emulator -e sudo apt update && sudo apt upgrade -y}
+    [exec] (Configurar hora/data) {xfce4-settings-manager --dialog=clock}
+    [exec] (Logs - journalctl) {x-terminal-emulator -e sudo journalctl -f}
+  
+  [separador]
+    [exec] (Aplicativos padrão) {xfce4-mime-settings}
+  [end]
+  
+
+[separator]
+
+
+
+#---------------------------------------------------------------- Configuração
+[submenu] (Configuração)
+    [submenu] (Fluxbox) {}
+        [config] (Configurar Fluxbox)
+        [submenu] (Estilos/Temas) {}
+            [stylesdir] (/usr/share/fluxbox/styles)
+            [stylesdir] (~/.fluxbox/styles)
+        [end]
+        [submenu] (Editar Arquivos)
+            [exec] (Menu) {mousepad ~/.fluxbox/menu}
+            [exec] (Teclas/Keys) {mousepad ~/.fluxbox/keys}
+            [exec] (Startup) {mousepad ~/.fluxbox/startup}
+        [end]
+        [reconfig] (Reconfigurar)
+        [restart] (Reiniciar Fluxbox)
+    [end]
+    
+    [exec] (Aparência GTK) {lxappearance}
+    
+    [submenu] (Papel de Parede)
+        # Requer o pacote 'feh' ou 'nitrogen'
+        [exec] (Nitrogen) {nitrogen}
+        [exec] (Aleatório (Feh)) {feh -z --bg-fill /usr/share/backgrounds}
+    [end]
+    
+    [exec] (Áudio - Mixer) {pavucontrol}
+    [exec] (Monitores - Arandr) {arandr}
+    [exec] (Gerenciador de Energia) {xfce4-power-manager-settings}
+    
+    [submenu] (Conky) {}
+        [exec] (Editar .conkyrc) {mousepad ~/.conkyrc}
+        [exec] (Iniciar Conky) {conky -c ~/.conkyrc}
+        [exec] (Parar Conky) {killall conky}
+    [end]
+[end]
+
+#----------------------------------------------------------------- Ferramentas
+[submenu] (Ferramentas)
+    [exec] (Compactador) {engrampa}
+    [exec] (Info Sistema) {xfce4-terminal -H -e "fastfetch; bash"}
+    [exec] (Uso de Disco) {xfce4-terminal -e gdu /}
+    [exec] (Monitor Btop) {xfce4-terminal -e btop}
+    [exec] (Calculadora) {galculator}
+    
+    [submenu] (Captura de Tela) {}
+        [exec] (Captura Simples) {scrot}
+        [exec] (Captura em 5s) {scrot -d 5}
+        [exec] (Selecionar Área) {scrot -s}
+    [end]
+[end]
+
+#----------------------------------------------------------------- Admin
+[submenu] (Administração)
+    [exec] (Terminal Root) {xfce4-terminal -e "pkexec bash"}
+    [exec] (Configurar Impressora) {system-config-printer}
+    [exec] (Discos/Partições) {gnome-disks}
+    [exec] (Senhas - KeePassXC) {keepassxc}
+[end]
+
+[separator]
+[submenu] (Fluxbox Apps)
+    [include] (/etc/X11/fluxbox/fluxbox-menu)
+[end]
+[reconfig] (Reconfigurar)
+[restart] (Reiniciar Fluxbox)
+[separator]
+
+#------------------------------------------------------------------ Saída
+[submenu] (Sair)    
+    [exec] (Sair do Fluxbox) {killall fluxbox}
+[separator]
+    [exec] (Reiniciar PC) {systemctl reboot}
+    [exec] (Desligar PC) {systemctl poweroff}
+[end]
+[separatot]
+#------------------------------------------------------------------- end
+[end]

@@ -1,0 +1,38 @@
+#!/bin/bash
+# Script de Backup dos Dotfiles - Jean Ricardo
+
+# 1. Definição de Variáveis
+ORIGEM="$HOME"
+DESTINO="$HOME/dotfiles"
+DATA=$(date "+%Y-%m-%d %H:%M")
+
+echo "📦 Iniciando backup das configurações..."
+
+# 2. Copiando as pastas importantes
+# Fluxbox (Temas, keys, init, startup)
+cp -ru "$ORIGEM/.fluxbox" "$DESTINO/"
+
+# Scripts pessoais (A própria pasta onde este script está!)
+cp -ru "$ORIGEM/bin" "$DESTINO/"
+
+# 3. Copiando arquivos soltos essenciais
+cp -u "$ORIGEM/.bashrc" "$DESTINO/"
+cp -u "$ORIGEM/.conkyrc" "$DESTINO/"
+cp -u "$ORIGEM/.Xresources" "$DESTINO/"
+
+# Se tiver o perfil do terminal Alacritty (opcional)
+if [ -f "$ORIGEM/.config/alacritty/alacritty.toml" ]; then
+    mkdir -p "$DESTINO/.config/alacritty"
+    cp -u "$ORIGEM/.config/alacritty/alacritty.toml" "$DESTINO/.config/alacritty/"
+fi
+
+# 4. Git: Salvando a versão
+cd "$DESTINO"
+git add .
+git commit -m "Backup automático em $DATA"
+
+# 5. Feedback
+if command -v notify-send >/dev/null; then
+    notify-send "Backup Dotfiles" "Configurações salvas com sucesso no Git!"
+fi
+echo "✅ Backup concluído em ~/dotfiles"

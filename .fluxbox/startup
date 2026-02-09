@@ -1,0 +1,63 @@
+#!/bin/sh
+#
+# Arquivo de inicialização do Fluxbox - Jean Ricardo
+#
+
+# 1. Configura o layout do teclado para ABNT2 (Brasil)
+setxkbmap -model abnt2 -layout br &
+
+# 2. Carrega o papel de parede (salvo pelo Nitrogen ou Feh)
+# Se usar nitrogen:
+nitrogen --restore & 
+# Se preferir feh (descomente abaixo e comente o nitrogen):
+# feh --bg-fill /usr/share/backgrounds/xfce/xfce-stripes.png &
+
+# 3. Compositor (Transparência e sombras - opcional, mas recomendado)
+# Se não tiver o picom, instale com: sudo apt install picom
+picom -b &
+
+# 4. Agente de Autenticação (Necessário para abrir Synaptic/Gparted sem erro)
+# No Debian 13/XFCE, geralmente fica aqui:
+/usr/libexec/polkit-gnome-authentication-agent-1 &
+
+# 5. Serviços do XFCE (Integração)
+# Gerenciador de Energia (Bateria/Suspensão)
+xfce4-power-manager &
+# Notificações do sistema
+/usr/lib/x86_64-linux-gnu/xfce4/notifyd/xfce4-notifyd &
+
+# 6. Applets da bandeja (System Tray)
+# Gerenciador de Rede (Ícone do Wi-Fi)
+nm-applet &
+# Gerenciador de Área de Transferência (Histórico de copy/paste)
+xfce4-clipman &
+
+# Gerenciador de Energia (Mata processos fantasmas, espera e inicia)
+(killall xfce4-power-manager; sleep 5 && xfce4-power-manager) &
+
+
+# Gerenciador de Energia (Bateria e Suspensão)
+(sleep 4 && xfce4-power-manager) &
+
+# 7. Bloqueio de tela (proteção de tela)
+xscreensaver -no-splash &
+
+# ... outros comandos (nitrogen, picom, etc)
+
+# Inicia o monitor do sistema (espere 2s para o desktop carregar antes)
+(sleep 2s && conky) &
+
+# Agente de Autenticação (Necessário para montar discos)
+lxpolkit &
+
+
+# Força o áudio a ligar e define volume em 40%
+(sleep 2 && pamixer --unmute --set-volume 40) &
+
+# Define o cursor padrão (evita o "X" feio no desktop)
+xsetroot -bloom-dark left_ptr &
+
+# --- FIM DAS APLICAÇÕES ---
+
+# Executa o Fluxbox (MANTENHA ESTA LINHA NO FINAL SEM O '&')
+exec fluxbox

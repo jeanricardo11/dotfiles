@@ -1,0 +1,111 @@
+# Menu Categorizado Gerado em dom 08 fev 2026 16:11:23 -03
+[submenu] (🛠️ Desenvolvimento)
+    [exec] (Bluefish Editor) {bluefish }
+    [exec] (Visual Studio Code) {/usr/share/code/code }
+    [exec] (Visual Studio Code - URL Handler) {/usr/share/code/code --open-url }
+    [exec] (Python (v3.13)) {/usr/bin/python3.13}
+[end]
+[submenu] (🌐 Internet)
+    [exec] (Chromium Web Browser) {/usr/bin/chromium }
+    [exec] (Firefox ESR) {/usr/lib/firefox-esr/firefox-esr }
+    [exec] (HexChat) {hexchat --existing }
+    [exec] (Advanced Network Configuration) {nm-connection-editor}
+    [exec] (Shared Folders) {shares-admin}
+    [exec] (Thunderbird) {/usr/bin/thunderbird }
+    [exec] (Transmission) {transmission-gtk }
+    [exec] (Mail Reader) {exo-open --launch MailReader }
+    [exec] (Web Browser) {exo-open --launch WebBrowser }
+    [exec] (Spider) {/usr/bin/flatpak run --branch}
+    [exec] (Parabolic) {/usr/bin/flatpak run --branch}
+[end]
+[submenu] (🎨 Multimídia)
+    [exec] (Asunder CD Ripper) {asunder }
+    [exec] (Drawing) {drawing }
+    [exec] (ImageMagick (color depth) {/usr/bin/display-im7.q16 -nostdin }
+    [exec] (Feh) {feh }
+    [exec] (GNU Image Manipulation Program) {gimp-3.0 }
+    [exec] (LibreOffice Draw) {libreoffice --draw }
+    [exec] (Cheese) {cheese}
+    [exec] (Rhythmbox) {rhythmbox }
+    [exec] (Rhythmbox) {rhythmbox-client --select-source }
+    [exec] (Shotwell) {shotwell }
+    [exec] (Shotwell Viewer) {shotwell }
+    [exec] (Volume Control) {pavucontrol}
+    [exec] (Ristretto Image Viewer) {ristretto }
+    [exec] (Document Scanner) {simple-scan}
+    [exec] (VLC media player) {/usr/bin/vlc --started-from-file }
+    [exec] (Xfburn) {xfburn}
+    [exec] (Parabolic) {/usr/bin/flatpak run --branch}
+[end]
+[submenu] (⚙️ Sistema)
+    [exec] (ARandR) {arandr}
+    [exec] (Bluetooth Adapters) {blueman-adapters}
+    [exec] (Bluetooth Manager) {blueman-manager}
+    [exec] (btop++) {btop}
+    [exec] (conky) {conky --daemonize --pause}
+    [exec] (UXTerm) {uxterm}
+    [exec] (XTerm) {xterm}
+    [exec] (GDebi Package Installer) {gdebi-gtk }
+    [exec] (Software Install) {gnome-software --local-filename }
+    [exec] (Software Install) {gnome-software --local-filename }
+    [exec] (Software Install) {gnome-software --local-filename }
+    [exec] (GParted) {/usr/sbin/gparted }
+    [exec] (Hardinfo2) {hardinfo2}
+    [exec] (LightDM GTK Greeter settings) {lightdm-gtk-greeter-settings-pkexec}
+    [exec] (Customize Look and Feel) {lxappearance}
+    [exec] (Midnight Commander) {mc}
+    [exec] (nitrogen) {nitrogen}
+    [exec] (Advanced Network Configuration) {nm-connection-editor}
+    [exec] (About Me) {/usr/bin/mugshot}
+    [exec] (Disk Usage Analyzer) {baobab }
+    [exec] (Software) {gnome-software }
+    [exec] (OpenSC Notify) {/usr/bin/opensc-notify}
+    [exec] (Volume Control) {pavucontrol}
+    [exec] (Text Editor Settings) {mousepad --preferences}
+    [exec] (Panel) {xfce4-panel --preferences}
+    [exec] (Qt5 Settings) {qt5ct}
+    [exec] (Shared Folders) {shares-admin}
+    [exec] (Synaptic Package Manager) {synaptic-pkexec}
+    [exec] (Print Settings) {system-config-printer}
+    [exec] (TeXdoctk) {texdoctk}
+    [exec] (Thunar File Manager) {thunar }
+    [exec] (Thunar Preferences) {thunar-settings}
+    [exec] (Removable Drives and Media) {thunar-volman-settings}
+    [exec] (Time and Date) {time-admin}
+    [exec] (Users and Groups) {users-admin}
+    [exec] (Accessibility) {xfce4-accessibility-settings}
+    [exec] (Clipboard Manager Settings) {xfce4-clipman-settings}
+    [exec] (Color Profiles) {xfce4-color-settings}
+    [exec] (Default Applications) {xfce4-mime-settings}
+    [exec] (Notifications) {xfce4-notifyd-config}
+    [exec] (Power Manager) {xfce4-power-manager-settings}
+    [exec] (Sensor Viewer) {xfce4-sensors}
+    [exec] (Log Out) {xfce4-session-logout}
+    [exec] (Settings Editor) {xfce4-settings-editor}
+    [exec] (Task Manager) {xfce4-taskmanager}
+    [exec] (Xfce Terminal) {xfce4-terminal}
+    [exec] (Xfce Terminal Settings) {xfce4-terminal --preferences}
+    [exec] (Desktop) {xfdesktop-settings}
+    [exec] (Display) {xfce4-display-settings}
+    [exec] (Keyboard) {xfce4-keyboard-settings}
+    [exec] (Mouse and Touchpad) {xfce4-mouse-settings}
+    [exec] (Session and Startup) {xfce4-session-settings}
+    [exec] (Settings Manager) {xfce4-settings-manager}
+    [exec] (Appearance) {xfce4-appearance-settings}
+    [exec] (Window Manager) {xfwm4-settings}
+    [exec] (Window Manager Tweaks) {xfwm4-tweaks-settings}
+    [exec] (Workspaces) {xfwm4-workspace-settings}
+[end]
+[submenu] (📄 Escritório)
+    [exec] (Atril Document Viewer) {atril }
+    [exec] (PDF Arranger) {pdfarranger }
+    [exec] (Xournal++) {xournalpp }
+    [exec] (FBReader) {FBReader }
+    [exec] (LibreOffice Calc) {libreoffice --calc }
+    [exec] (LibreOffice Draw) {libreoffice --draw }
+    [exec] (LibreOffice Impress) {libreoffice --impress }
+    [exec] (LibreOffice Math) {libreoffice --math }
+    [exec] (LibreOffice) {libreoffice }
+    [exec] (LibreOffice Writer) {libreoffice --writer }
+    [exec] (Dictionary) {xfce4-dict}
+[end]
