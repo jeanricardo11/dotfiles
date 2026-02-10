@@ -1,0 +1,119 @@
+#!/bin/bash
+# ----------------------------------------------------------------------
+#  SCRIPT DE PÓS-INSTALAÇÃO DEBIAN 13 (JEAN RICARDO EDITION)
+#  Instala Fluxbox, XFCE Apps, Utilitários e puxa Dotfiles do GitHub.
+# ----------------------------------------------------------------------
+
+# Cores para feedback visual
+VERDE="\033[0;32m"
+AZUL="\033[0;34m"
+VERMELHO="\033[0;31m"
+RESET="\033[0m"
+
+# URL do seu repositório (Ajuste se mudar o nome)
+REPO_URL="https://github.com/jeanricardo11/dotfiles.git"
+PASTA_TEMP="/tmp/meus-dotfiles"
+
+clear
+echo -e "${AZUL}==============================================${RESET}"
+echo -e "${AZUL}   🚀 INICIANDO SETUP DEBIAN - JEAN EDITION   ${RESET}"
+echo -e "${AZUL}==============================================${RESET}"
+echo ""
+
+# 1. Verificação de Superusuário (Precisa de sudo para instalar programas)
+if [ "$EUID" -ne 0 ]; then 
+  echo -e "${VERMELHO}Por favor, rode como root ou use sudo!${RESET}"
+  exit
+fi
+
+echo -e "${VERDE}[1/5] Atualizando repositórios...${RESET}"
+apt update && apt upgrade -y
+
+# 2. Instalação dos Pacotes (A Lista Mágica)
+echo -e "${VERDE}[2/5] Instalando pacotes essenciais...${RESET}"
+
+# Lista de pacotes
+PACOTES=(
+    # Interface Gráfica Básica
+    "xorg"
+    "fluxbox"
+    "lightdm"       # Gerenciador de Login
+    
+    # Ferramentas Visuais e Utilitários
+    "xfce4-terminal"
+    "xfce4-power-manager"
+    "thunar"        # Gerenciador de Arquivos
+    "picom"         # Transparência
+    "nitrogen"      # Wallpaper
+    "conky-all"     # Monitor do sistema
+    "rofi"          # Menu de aplicativos (moderno) ou dmenu
+    "lxpolkit"      # Autenticação gráfica
+    "volumeicon-alsa"
+    "network-manager-gnome"
+    "scrot"         # Printscreen
+    "feh"           # Visualizador de imagens
+    
+    # Ferramentas de Desenvolvimento
+    "git"
+    "curl"
+    "wget"
+    "build-essential"
+    "neofetch"      # Info do sistema
+    "htop"
+    "nano"
+)
+
+# Comando de instalação
+apt install -y "${PACOTES[@]}"
+
+# 3. Baixando seus Dotfiles do GitHub
+echo -e "${VERDE}[3/5] Clonando suas configurações do GitHub...${RESET}"
+
+# Remove pasta temporária se existir
+rm -rf "$PASTA_TEMP"
+
+# Clona o repo (como usuário normal, não root, para permissões ficarem certas)
+# Truque: Descobre quem é o usuário real que chamou o sudo
+USUARIO_REAL=$(logname)
+HOME_REAL="/home/$USUARIO_REAL"
+
+git clone "$REPO_URL" "$PASTA_TEMP"
+
+# 4. Instalando as Configurações (Symlinks ou Cópia)
+echo -e "${VERDE}[4/5] Aplicando configurações...${RESET}"
+
+# Função para copiar com backup
+instalar_config() {
+    ORIGEM="$1"
+    DESTINO="$2"
+    
+    if [ -e "$DESTINO" ]; then
+        echo "  - Backup de $DESTINO para $DESTINO.bak"
+        mv "$DESTINO" "$DESTINO.bak"
+    fi
+    
+    echo "  - Instalando $DESTINO..."
+    cp -r "$ORIGEM" "$DESTINO"
+    # Ajusta dono dos arquivos (pois estamos rodando com sudo)
+    chown -R "$USUARIO_REAL:$USUARIO_REAL" "$DESTINO"
+}
+
+# --- APLICA AS CONFIGURAÇÕES ---
+instalar_config "$PASTA_TEMP/.fluxbox" "$HOME_REAL/.fluxbox"
+instalar_config "$PASTA_TEMP/.bashrc" "$HOME_REAL/.bashrc"
+instalar_config "$PASTA_TEMP/.conkyrc" "$HOME_REAL/.conkyrc"
+# instalar_config "$PASTA_TEMP/bin" "$HOME_REAL/bin" # Se quiser restaurar seus scripts também
+
+# Torna o startup executável (Segurança)
+chmod +x "$HOME_REAL/.fluxbox/startup"
+chmod +x "$HOME_REAL/bin/"* 2>/dev/null
+
+# 5. Limpeza e Finalização
+echo -e "${VERDE}[5/5] Limpando arquivos temporários...${RESET}"
+rm -rf "$PASTA_TEMP"
+apt autoremove -y
+
+echo ""
+echo -e "${AZUL}==============================================${RESET}"
+echo -e "${AZUL}   ✅ INSTALAÇÃO CONCLUÍDA! REINICIE O PC.    ${RESET}"
+echo -e "${AZUL}==============================================${RESET}"
